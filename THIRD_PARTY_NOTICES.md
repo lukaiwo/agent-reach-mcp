@@ -35,3 +35,7 @@
 1. 在 `README.md` 的 Credits / License 段落署名上游项目与版权方；
 2. 在 [`UPSTREAM_LICENSE.txt`](./UPSTREAM_LICENSE.txt) 中保留上游 MIT 许可全文与 `Copyright (c) 2025 Agent Eyes`；
 3. 不在本仓库重新分发上游源码；运行时仍可通过上游 release 获得其完整代码。
+
+## 本仓库 LICENSE 范围说明
+- 根目录 `LICENSE` 仅覆盖本项目自有代码（MIT，Copyright (c) 2026 lukaiwo）；
+- 本仓库不包含上游 Agent Reach 源码副本，上游代码/二进制按其自身 MIT 许可（Copyright (c) 2025 Agent Eyes，见 `UPSTREAM_LICENSE.txt`）分发。
