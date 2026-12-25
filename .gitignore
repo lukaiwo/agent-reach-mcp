@@ -1,0 +1,6 @@
+# runtime data (agent-reach state, login sessions, installed tools)
+d/
+.env
+*.log
+__pycache__/
+*.pyc

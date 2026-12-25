@@ -1,0 +1,27 @@
+services:
+  agent-reach:
+    build:
+      context: .
+      args:
+        AR_VERSION: "${AR_VERSION:-1.6.3}"
+        GH_MIRROR: "${GH_MIRROR:-}"
+    image: agent-reach-mcp:latest
+    container_name: agent-reach-mcp
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-18390}:18390"
+    environment:
+      HOME: /data
+      XDG_CACHE_HOME: /data/.cache
+      AR_PORT: "18390"
+      AR_MAX_CONCURRENCY: "${AR_MAX_CONCURRENCY:-4}"
+      AR_MAX_TIMEOUT: "${AR_MAX_TIMEOUT:-300}"
+      AR_DEFAULT_TIMEOUT: "${AR_DEFAULT_TIMEOUT:-90}"
+    volumes:
+      - ./d:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:18390/health', timeout=5)"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 15s
